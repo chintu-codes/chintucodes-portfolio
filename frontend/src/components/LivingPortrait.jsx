@@ -84,13 +84,13 @@ const LivingPortrait = ({
     const mx = useMotionValue(0); // -1..1 relative to portrait
     const my = useMotionValue(0);
 
-    const springCfg = { stiffness: 130, damping: 18, mass: 0.6 };
+    const springCfg = { stiffness: 150, damping: 16, mass: 0.5 };
     const sx = useSpring(mx, springCfg);
     const sy = useSpring(my, springCfg);
 
-    // Max ~8° rotation
-    const rotateY = useTransform(sx, [-1, 1], [-8, 8]);
-    const rotateX = useTransform(sy, [-1, 1], [6, -6]);
+    // Max ~10° rotation for clearer depth perception
+    const rotateY = useTransform(sx, [-1, 1], [-10, 10]);
+    const rotateX = useTransform(sy, [-1, 1], [8, -8]);
 
     // Light position derived from cursor
     const lightX = useTransform(sx, [-1, 1], [10, 90]);
@@ -140,7 +140,7 @@ const LivingPortrait = ({
     const onEnter = () => {
         if (isTouch) return;
         setHovered(true);
-        zRaw.set(24);
+        zRaw.set(40);
         // schedule a single wink ~250ms in
         if (winkTimerRef.current) clearTimeout(winkTimerRef.current);
         winkTimerRef.current = setTimeout(() => {
@@ -234,38 +234,44 @@ const LivingPortrait = ({
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             />
 
-            {/* Tilt + emergence layer */}
+            {/* Tilt + emergence layer — 3D transforms driven purely by style values */}
             <motion.div
                 className="absolute inset-0 will-change-transform"
                 style={{
                     rotateX,
                     rotateY,
                     z,
-                    transformStyle: "preserve-3d",
                     x: postureSX,
                     y: postureSY,
+                    transformStyle: "preserve-3d",
+                    transformPerspective: 800,
                 }}
-                animate={
-                    reducedMotion
-                        ? {}
-                        : {
-                              // gentle breathing: scale + y float
-                              scale: [1, 1.012, 1],
-                              translateY: [0, -1.5, 0],
-                          }
-                }
-                transition={
-                    reducedMotion
-                        ? {}
-                        : {
-                              duration: 5.2,
-                              repeat: Infinity,
-                              ease: "easeInOut",
-                          }
-                }
             >
-                {/* Inner clip — circular portrait + overlays */}
-                <div className="absolute inset-0 rounded-full overflow-hidden bg-[#efe6d8]">
+                {/* Breathing layer — only this layer animates scale + float so it never
+                    competes with the parent's 3D tilt transform. */}
+                <motion.div
+                    className="absolute inset-0"
+                    style={{ transformStyle: "preserve-3d" }}
+                    animate={
+                        reducedMotion
+                            ? {}
+                            : {
+                                  scale: [1, 1.012, 1],
+                                  y: [0, -1.5, 0],
+                              }
+                    }
+                    transition={
+                        reducedMotion
+                            ? {}
+                            : {
+                                  duration: 5.2,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                              }
+                    }
+                >
+                    {/* Inner clip — circular portrait + overlays */}
+                    <div className="absolute inset-0 rounded-full overflow-hidden bg-[#efe6d8]">
                     {/* Micro face shift (subtle eye-contact) */}
                     <motion.div
                         className="absolute inset-0"
@@ -369,6 +375,7 @@ const LivingPortrait = ({
                         }}
                     />
                 </div>
+                </motion.div>
             </motion.div>
 
             {/* Ground shadow */}
