@@ -1,0 +1,43 @@
+{
+  "summary": "Frontend-only smoke test of the premium portfolio landing page against the public URL. 20/23 checks passed. Hero, navigation (desktop + mobile), smooth scroll, CTAs, About, Skills (12 items + marquee), Experience (4 rows), Contact form (submit + 'Received - thank you.' confirmation + auto-reset after 3s), mailto link, footer socials, Back-to-top, no horizontal scroll at 1440/1024/390, no console errors all PASS. 2 real issues: a broken project image on card index 1, and the hero eyebrow uses Geist (sans) instead of Geist Mono per spec.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "Hero section + headline render",
+    "Sticky nav root + logo visible",
+    "All 4 nav links smooth-scroll to projects/about/experience/contact sections",
+    "Hero CTA primary -> projects-section, CTA secondary -> contact-section",
+    "About section: quote, body, and 4 meta items (based/focus/since/available) all present",
+    "Skills section: 12/12 skill items + marquee strip present",
+    "Projects: 4/4 cards rendered (1 image broken - see failed)",
+    "Experience: 4/4 rows present",
+    "Contact form submit shows 'Received - thank you.' confirmation and auto-resets after ~3s",
+    "Email link href starts with mailto: (mailto:hello@liorashkenazi.com)",
+    "Footer + 4 social links (twitter/github/dribbble/read) + Back-to-top scrolls to top",
+    "Mobile (390px): desktop nav hidden, hamburger toggle visible, mobile menu opens with all 4 nav links (verified visually + via DOM query)",
+    "No horizontal scroll at 1440/1024/390 viewports",
+    "No console errors on load",
+    "Hero font-family resolves to 'Instrument Serif' (serif), body resolves to 'Geist' (sans)"
+  ],
+  "failed": [
+    {
+      "area": "Projects section - image asset",
+      "issue": "project-card-1 image fails to load (img.naturalWidth = 0). Other 3 cards load fine (naturalWidth=1600). Likely a bad/expired image URL in /app/frontend/src/lib/data.js PROJECTS[1].image.",
+      "evidence": "Playwright eval over each project card img: card-0:1600, card-1:0, card-2:1600, card-3:1600",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Typography - eyebrow caption",
+      "issue": "Spec requires the eyebrow caption to use a monospace font (Geist Mono). Computed font-family on [data-testid=hero-eyebrow] is 'Geist, ui-sans-serif, system-ui, ...' - same as body, not monospace.",
+      "evidence": "getComputedStyle(hero-eyebrow).fontFamily = 'Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif'. Expected to contain 'Geist Mono' / monospace.",
+      "priority": "MEDIUM"
+    }
+  ],
+  "action_items": [
+    "Replace the broken image URL for PROJECTS[1] in /app/frontend/src/lib/data.js (or fix the <img src> rendering in Projects.jsx) so project-card-1 image loads.",
+    "Apply the Geist Mono font-family to the hero eyebrow (and any other 'eyebrow'/caption usages). Likely needs a Tailwind class like font-mono on [data-testid=hero-eyebrow] in Hero.jsx, plus confirming Geist Mono is included in fontFamily.mono of tailwind.config.js."
+  ],
+  "success_rate": {"backend": "not tested (skipped per request)", "frontend": "87% (20/23)"},
+  "retest_needed": true,
+  "full_testing_deferred": true,
+  "notes": "Contact form is intentionally local-state only (no backend POST) per problem statement - not flagged. Mobile menu DOM verified: query returned all 4 nav-link-* testids inside [data-testid=nav-mobile-menu] and screenshot confirms they are visually rendered; an initial selector miscount and a Playwright .click() visibility flake (likely Framer Motion transform animation) were observed but the feature works correctly for end users."
+}

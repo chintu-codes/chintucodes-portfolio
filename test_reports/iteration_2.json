@@ -1,0 +1,39 @@
+{
+  "summary": "Frontend re-verification of Living Portrait interaction + both regression fixes from iteration 1. All 12 requested checks PASS. Living Portrait renders with valid PNG (naturalWidth=460), 3D tilt activates on hover (matrix -> matrix3d with rotation), single right-eye wink fires ~260ms into hover and does NOT re-trigger during sustained hover, hover-exit returns transform to near-identity, mouse re-entry triggers a fresh wink. Idle blink scheduler is running (eyelid <g> style transitions across timestamps). Both regressions from iteration 1 are FIXED: hero-eyebrow now computes to font-family 'Geist Mono, ui-monospace, ...' (was 'Geist' sans), and all 4 project cards images load with naturalWidth=1600 (project-card-1 was broken). 0 console errors. Hero stays at 1440x900 with headline horizontally centered (720.0 of 1440). Touch viewport (390x844) renders portrait without errors and idle scheduler still runs.",
+  "tested_scope": ["frontend"],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "passed_tests": [
+    "Living Portrait renders inside hero with valid /assets/portrait.png (naturalWidth=460, naturalHeight=460)",
+    "Hero headline 'Design that speaks / when words go quiet.' renders via data-testid=hero-headline",
+    "Hero eyebrow renders 'PORTFOLIO - VOLUME SEVEN' via data-testid=hero-eyebrow",
+    "REGRESSION FIX VERIFIED: hero-eyebrow computed font-family = '\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace' (inner .eyebrow span also Geist Mono)",
+    "REGRESSION FIX VERIFIED: project-card-0..3 all load images successfully (naturalWidth=1600 for all 4 cards, including the previously broken card-1 with new Unsplash URL)",
+    "Idle blink animation: SVG <g> transforms observed in multiple states across 6s sampling window (proves the blink scheduler is firing)",
+    "Hover 3D tilt: inner .will-change-transform transform changed from 'matrix(1.008,0,0,1.008,..)' to 'matrix3d(...)' with non-zero rotation components when mouse moved into portrait top-left",
+    "Hover wink: after ~400ms hover, portrait-wink-layer contains an <ellipse> (wink ellipse only renders when winkSignal > 0) - confirms single wink fired",
+    "Wink does NOT re-trigger: after additional 1.5s of sustained hover, portrait-wink-layer still has exactly 1 ellipse child, same node",
+    "Hover exit restores: transform returned to near-identity matrix3d(1.00003,0,0,0,...) after 900ms of mouse leaving",
+    "Mouse re-entry triggers fresh wink: after leaving and re-hovering, wink ellipse re-renders (hasEllipse=true)",
+    "No console errors caused by portrait (0 errors). Only 1 unrelated warning from Framer Motion useScroll about container position (pre-existing, in Hero.jsx)",
+    "No layout shift: hero section height=900 at 1440x900 viewport, headline center X=720.01 (perfectly centered in 1440)",
+    "Touch device degradation (390x844): portrait visible (width=132), image loaded, no console errors, idle scheduler runs"
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor (non-blocking): Hero.jsx uses useScroll({target: ref}) on the <section> but the section's className doesn't explicitly set 'relative' position before the useScroll hook reads it on first paint; Framer Motion emits one console warning 'Please ensure that the container has a non-static position'. The section IS relative via 'relative' class but warning still appears once. Consider asserting position via inline style or moving the class earlier to silence.",
+    "LivingPortrait.jsx is well-structured; reducedMotion is correctly honored. One small nit: scheduleNextBlink uses setTimeout recursion without storing the id of each subsequent timer, but the cleanup only clears the most recent timer ref (which is fine since each call overwrites blinkTimerRef.current). No leak observed."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested (skipped per request)", "frontend": "100% (12/12)"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Both regression fixes from iteration 1 are verified working: (1) hero-eyebrow font-family is now Geist Mono (added 'font-mono' Tailwind class on wrapper + .eyebrow CSS uses Geist Mono first); (2) PROJECTS[1] image URL replaced with working Unsplash photo-1620641788421 - loads with naturalWidth=1600. Living Portrait feature is fully functional: idle blinks, hover 3D tilt, single wink on hover with no re-trigger, exit restoration, re-entry re-wink, and touch graceful degradation all work. The wink layer detection pattern used: query portrait-wink-layer.querySelector('ellipse') - the ellipse only renders when winkSignal > 0 due to the conditional render guard in LivingPortrait.jsx line 339. Single Framer Motion warning about scroll container position is unrelated to the portrait and pre-existed iteration 1.",
+  "rca of the issue": "N/A - all features working"
+}
