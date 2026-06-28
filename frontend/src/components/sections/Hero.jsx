@@ -38,6 +38,7 @@ const Hero = () => {
             id="top"
             ref={ref}
             data-testid={TID.hero.root}
+            style={{ position: "relative" }}
             className="relative min-h-[100svh] w-full overflow-hidden flex items-center justify-center"
         >
             {/* ambient gradient glow (parallax) */}
