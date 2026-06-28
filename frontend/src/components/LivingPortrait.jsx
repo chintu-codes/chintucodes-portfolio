@@ -23,15 +23,15 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 // Calibrated against the supplied portrait artwork (1:1 PNG).
 const EYE_GEOMETRY = {
     // viewer's LEFT eye (subject's right)
-    left:  { cx: 43.0, cy: 36.5, rx: 6.0, ry: 5.8 },
+    left:  { cx: 43.0, cy: 36.5, rx: 6.2, ry: 6.0 },
     // viewer's RIGHT eye (subject's left)
-    right: { cx: 57.0, cy: 36.5, rx: 6.0, ry: 5.8 },
+    right: { cx: 57.0, cy: 36.5, rx: 6.2, ry: 6.0 },
 };
 
-// Warm skin-tone of the cartoon avatar (sampled). Used as the eyelid fill
-// so a closed blink reads as a soft eyelid rather than a coloured patch.
-const SKIN = "#e6b193";
-const SKIN_SHADOW = "#c98b6c";
+// Skin / eyelid tones sampled from the avatar's face. The closed-eyelid uses
+// the lighter cheek-skin colour; the stroke is a slightly darker crease tone.
+const SKIN = "#f0c8a4";
+const SKIN_SHADOW = "#b87a55";
 
 const useReducedMotion = () => {
     const [reduced, setReduced] = useState(false);
@@ -66,7 +66,7 @@ const Eyelid = ({ geom }) => (
         ry={geom.ry}
         fill={SKIN}
         stroke={SKIN_SHADOW}
-        strokeWidth={0.15}
+        strokeWidth={0.3}
     />
 );
 
@@ -84,13 +84,13 @@ const LivingPortrait = ({
     const mx = useMotionValue(0); // -1..1 relative to portrait
     const my = useMotionValue(0);
 
-    const springCfg = { stiffness: 150, damping: 16, mass: 0.5 };
+    const springCfg = { stiffness: 170, damping: 14, mass: 0.45 };
     const sx = useSpring(mx, springCfg);
     const sy = useSpring(my, springCfg);
 
-    // Max ~10° rotation for clearer depth perception
-    const rotateY = useTransform(sx, [-1, 1], [-10, 10]);
-    const rotateX = useTransform(sy, [-1, 1], [8, -8]);
+    // Pronounced ~14° rotation so the 3D tilt reads clearly at small sizes
+    const rotateY = useTransform(sx, [-1, 1], [-14, 14]);
+    const rotateX = useTransform(sy, [-1, 1], [10, -10]);
 
     // Light position derived from cursor
     const lightX = useTransform(sx, [-1, 1], [10, 90]);
@@ -140,7 +140,7 @@ const LivingPortrait = ({
     const onEnter = () => {
         if (isTouch) return;
         setHovered(true);
-        zRaw.set(40);
+        zRaw.set(56);
         // schedule a single wink ~250ms in
         if (winkTimerRef.current) clearTimeout(winkTimerRef.current);
         winkTimerRef.current = setTimeout(() => {
@@ -217,8 +217,9 @@ const LivingPortrait = ({
             style={{
                 width: size,
                 height: size,
-                perspective: 800,
+                perspective: 600,
                 perspectiveOrigin: "50% 50%",
+                transformStyle: "preserve-3d",
             }}
             className={`relative select-none ${className}`}
         >
@@ -234,7 +235,9 @@ const LivingPortrait = ({
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             />
 
-            {/* Tilt + emergence layer — 3D transforms driven purely by style values */}
+            {/* Tilt + emergence layer — 3D transforms driven purely by style values.
+                NOTE: do NOT set transformPerspective here; the parent <div> owns
+                the perspective so children share a single 3D camera. */}
             <motion.div
                 className="absolute inset-0 will-change-transform"
                 style={{
@@ -244,7 +247,6 @@ const LivingPortrait = ({
                     x: postureSX,
                     y: postureSY,
                     transformStyle: "preserve-3d",
-                    transformPerspective: 800,
                 }}
             >
                 {/* Breathing layer — only this layer animates scale + float so it never
@@ -331,8 +333,8 @@ const LivingPortrait = ({
                             <motion.g
                                 animate={{ scaleY: [0, 1, 1, 0] }}
                                 transition={{
-                                    duration: 0.32,
-                                    times: [0, 0.45, 0.65, 1],
+                                    duration: 0.55,
+                                    times: [0, 0.30, 0.70, 1],
                                     ease: [0.4, 0, 0.2, 1],
                                 }}
                                 key={`W-${winkSignal}`}
