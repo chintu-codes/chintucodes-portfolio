@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { RevealText, Reveal } from "../Reveal";
-import LivingPortrait from "../LivingPortrait";
 import { TID } from "../../lib/testIds";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -68,18 +67,9 @@ const Hero = () => {
                 className="relative z-10 mx-auto max-w-6xl px-6 md:px-12 text-center"
             >
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.96, y: 14 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 1.1, delay: 0.05, ease: EASE }}
-                    className="mb-10 md:mb-12 flex justify-center"
-                >
-                    <LivingPortrait size={132} />
-                </motion.div>
-
-                <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
+                    transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
                     className="flex items-center justify-center gap-3 mb-10 md:mb-14 font-mono"
                     data-testid={TID.hero.eyebrow}
                 >
