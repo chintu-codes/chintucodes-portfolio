@@ -65,7 +65,7 @@ const PortraitFrame = () => {
             onMouseMove={onMove}
             onMouseLeave={onLeave}
             data-testid="hero-portrait-frame"
-            className="group relative w-full aspect-[3/4] max-w-[520px] mx-auto"
+            className="group relative w-full aspect-[4/5] max-w-[440px] sm:max-w-[480px] mx-auto"
             style={{ perspective: 1200, perspectiveOrigin: "50% 50%" }}
         >
             {/* Orbital rings — sit behind the card and rotate slowly, faster on hover */}
@@ -169,19 +169,19 @@ const PortraitFrame = () => {
                             }}
                         />
 
-                        {/* Portrait — centered in the card via absolute wrapper.
-                            Parallax is applied on an inner motion.div so the
-                            wrapper's centering transform is not overwritten. */}
+                        {/* Portrait — the full figure fits inside the card via
+                            object-contain, anchored to the bottom so the head sits
+                            in the upper-middle of the frame. Parallax on inner div. */}
                         <div className="absolute inset-0 flex items-end justify-center overflow-hidden rounded-[36px]">
                             <motion.div
-                                className="relative h-[112%] w-[112%]"
+                                className="relative h-full w-full"
                                 style={{ x: imgX, y: imgY }}
                             >
                                 <img
                                     src="/assets/portrait.png"
                                     alt="Portrait"
                                     draggable={false}
-                                    className="absolute inset-0 h-full w-full object-cover object-[center_20%] select-none pointer-events-none transition-[filter] duration-700 group-hover:[filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_brightness(1.05)]"
+                                    className="absolute inset-0 h-full w-full object-contain object-bottom select-none pointer-events-none transition-[filter] duration-700 group-hover:[filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_brightness(1.05)]"
                                 />
                             </motion.div>
                         </div>
