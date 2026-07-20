@@ -63,10 +63,10 @@ const Navigation = () => {
                             className="group flex items-center gap-2"
                         >
                             <span className="font-display text-[1.35rem] leading-none tracking-tight text-ivory">
-                                Lior
+                                Om 
                             </span>
                             <span className="hidden sm:inline-block font-display italic text-[1.1rem] leading-none tracking-tight text-ivory-muted">
-                                Ashkenazi
+                                Srivastava
                             </span>
                             <span className="ml-1 h-1.5 w-1.5 rounded-full bg-emerald-400/80 status-dot" />
                         </a>
