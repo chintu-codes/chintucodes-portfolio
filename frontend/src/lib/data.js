@@ -100,10 +100,10 @@ export const EXPERIENCE = [
 ];
 
 export const ABOUT_META = [
-    { k: "based", label: "Based", value: "Lisbon · Remote" },
-    { k: "focus", label: "Focus", value: "Design Engineering" },
-    { k: "since", label: "Practice", value: "Since 2017" },
-    { k: "available", label: "Availability", value: "Q2 — Limited" },
+    { k: "based", label: "Based", value: "India · Remote" },
+    { k: "focus", label: "Focus", value: "Full Stack Development" },
+    { k: "since", label: "Practice", value: "Building Production Projects" },
+    { k: "available", label: "Availability", value: "Available for Freelance & Full-Time" },
 ];
 
 export const SOCIAL = [
