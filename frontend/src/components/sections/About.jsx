@@ -32,16 +32,17 @@ const About = () => {
                                     letterSpacing: "-0.025em",
                                 }}
                             >
-                                A practice built on{" "}
+                                Engineering digital products where{" "}
                                 <span className="italic text-ivory-dim">
-                                    restraint
+                                    clean code
                                 </span>
                                 ,{" "}
                                 <span className="italic text-ivory-dim">
-                                    rigor
+                                {"  "}performance
                                 </span>
-                                , and an obsession with the small details no
-                                one is supposed to notice.
+                                {" "}
+                                   {" "} and thoughtful design come together to create seamless user experiences.
+                                  
                             </h2>
                         </Reveal>
                     </div>
@@ -53,19 +54,12 @@ const About = () => {
                                 data-testid={TID.about.body}
                                 className="text-[1.02rem] leading-[1.75] text-ivory-dim max-w-md"
                             >
-                                I design and engineer digital products end to
-                                end — from the first sketch to the last
-                                animation curve. My work tends toward quiet
-                                interfaces, considered typography, and motion
-                                that earns its place on the page.
-                            </p>
+Building modern web applications means balancing intuitive user experiences with robust back-end systems. Every project is developed with clean architecture, performance, and long-term maintainability at its core.                            </p>
                         </Reveal>
 
                         <Reveal delay={0.18}>
                             <p className="mt-6 text-[1.02rem] leading-[1.75] text-ivory-dim max-w-md">
-                                Currently partnering with founders and small
-                                studios on a handful of projects per year.
-                            </p>
+Whether developing responsive front ends, designing APIs, or optimizing databases, the goal remains the same: create software that is reliable, scalable, and genuinely useful.                            </p>
                         </Reveal>
 
                         <div className="mt-12 grid grid-cols-2 gap-y-8 gap-x-6 border-t border-white/10 pt-10">
