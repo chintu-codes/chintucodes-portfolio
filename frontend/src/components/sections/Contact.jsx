@@ -102,12 +102,12 @@ const Contact = () => {
                         </Reveal>
                         <Reveal delay={0.16}>
                             <a
-                                href="mailto:hello@liorashkenazi.com"
+                                href="mailto:omsrivastva042@gmail.com"
                                 data-testid={TID.contact.emailLink}
                                 className="group mt-8 inline-flex items-center gap-3 font-display text-[1.8rem] md:text-[2.2rem] text-ivory tracking-tight"
                             >
                                 <span className="link-underline">
-                                    hello@liorashkenazi.com
+                                    omsrivastva042@gmail.com
                                 </span>
                                 <ArrowUpRight className="h-6 w-6 text-ivory-dim transition-all duration-500 group-hover:text-ivory group-hover:translate-x-1 group-hover:-translate-y-1" />
                             </a>
