@@ -294,7 +294,7 @@ const Hero = () => {
             >
                 <span className="h-px w-10 bg-white/25" />
                 <span className="eyebrow font-mono">
-                    Portfolio — Volume Seven
+                    Portfolio — ChintuCodes
                 </span>
                 <span className="h-px w-10 bg-white/25" />
             </motion.div>
