@@ -95,9 +95,7 @@ const Contact = () => {
                         </Reveal>
                         <Reveal delay={0.1}>
                             <p className="mt-8 max-w-md text-[1.02rem] leading-[1.75] text-ivory-dim">
-                                Currently considering a small number of new
-                                engagements. If you have a brief, a half-formed
-                                idea, or simply want to say hello —
+                                Whether you're looking for a Full Stack Developer, collaborating on a product, or discussing an idea, every great project starts with a conversation.
                             </p>
                         </Reveal>
                         <Reveal delay={0.16}>
