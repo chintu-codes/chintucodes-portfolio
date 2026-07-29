@@ -38,8 +38,7 @@ const Footer = () => {
           <div className="md:col-span-5 max-w-sm">
             <span className="eyebrow block mb-3">Sign-off</span>
             <p className="text-ivory-dim text-[0.95rem] leading-[1.7]">
-              Designed and engineered in quiet. Set in Instrument Serif & Geist.
-              Built with restraint.
+              Thoughtfully designed. Carefully engineered. Built using React, Next.js, TypeScript, and modern web technologies.
             </p>
           </div>
 
