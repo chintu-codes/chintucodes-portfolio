@@ -7,18 +7,18 @@ export const NAV_LINKS = [
 ];
 
 export const SKILLS = [
-    "Design Systems",
-    "Product Engineering",
-    "TypeScript",
+    "Frontend Engineering",
+    "Backend Development",
     "React · Next.js",
-    "Framer Motion",
-    "Interaction Design",
-    "WebGL · Three.js",
-    "Node · Edge",
-    "Postgres · Mongo",
+    "API Development",
+    "TypeScript",
+    "Database Design",
+    "Authentication",
+    "Cloud Deployment",
+    "Git & Collaboration",
     "Tailwind · CSS",
-    "Accessibility",
     "Performance",
+    "Problem Solving",
 ];
 
 export const PROJECTS = [
@@ -70,32 +70,18 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
     {
-        role: "Independent Design Engineer",
-        company: "Self-directed",
-        period: "2023 — Present",
-        location: "Remote",
-        note: "Selected partnerships with founders and studios.",
+        role: "Software Engineer Intern",
+        company: "Vefytech",
+        period: "Nov 2025 – May 2026",
+        location: "Bihar, India (on-site)",
+        note: "Built React & TypeScript features, integrated Firebase (Firestore & RTDB), and implemented API and Razorpay payment integrations.",
     },
     {
-        role: "Senior Product Engineer",
-        company: "Undisclosed · Stealth",
-        period: "2021 — 2023",
-        location: "Berlin",
-        note: "Design systems, motion, and 0→1 product surfaces.",
-    },
-    {
-        role: "Interface Engineer",
-        company: "A small studio",
-        period: "2019 — 2021",
-        location: "Tel Aviv",
-        note: "Editorial sites, brand portals, and quiet tools.",
-    },
-    {
-        role: "Frontend Engineer",
-        company: "—",
-        period: "2017 — 2019",
-        location: "Tel Aviv",
-        note: "Where I learned that restraint is a feature.",
+        role: "Software Dev Team Lead ",
+        company: "Haridwar University",
+        period: "Jan 2026 — Feb 2026",
+        location: "Roorkee, India (Remote)",
+        note: "Built a Lead Management System using React and PHP with lead tracking, automated follow-ups, dashboards, analytics, and API integrations while leading a student development team.",
     },
 ];
 

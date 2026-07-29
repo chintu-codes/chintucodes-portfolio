@@ -314,13 +314,20 @@ const Hero = () => {
                         >
                             <span className="block">
                                 <RevealText
-                                    text="Design that speaks"
+                                    text="Building software"
                                     delay={0.2}
                                 />
                             </span>
                             <span className="block italic text-ivory-dim">
                                 <RevealText
-                                    text="when words go quiet."
+                                    text="& products "
+                                    delay={0.5}
+                                    stagger={0.06}
+                                />
+                            </span>
+                            <span className="block italic text-ivory-dim">
+                                <RevealText
+                                    text="that feels effortless."
                                     delay={0.5}
                                     stagger={0.06}
                                 />
@@ -332,9 +339,7 @@ const Hero = () => {
                                 data-testid={TID.hero.sub}
                                 className="mt-8 max-w-lg text-[1.02rem] md:text-[1.08rem] leading-[1.65] text-ivory-dim"
                             >
-                                Independent design engineer crafting unhurried
-                                digital experiences for founders, studios, and
-                                quiet brands.
+                                Creating responsive frontends, reliable backends, and scalable applications with a focus on performance, usability, and maintainable code.
                             </p>
                         </Reveal>
 
