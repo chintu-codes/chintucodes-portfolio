@@ -34,9 +34,16 @@ export const TID = {
         cardLink: (i) => `project-card-link-${i}`,
         viewAll: "projects-view-all",
     },
+    hackathons: {
+        root: "hackathons-section",
+        row: (i) => `hackathon-row-${i}`,
+        details: (i) => `hackathon-details-${i}`,
+        link: (i) => `hackathon-link-${i}`,
+    },
     experience: {
         root: "experience-section",
         row: (i) => `experience-row-${i}`,
+        link: (i) => `experience-link-${i}`,
     },
     contact: {
         root: "contact-section",

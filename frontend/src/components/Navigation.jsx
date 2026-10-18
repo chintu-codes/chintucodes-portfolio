@@ -65,10 +65,9 @@ const Navigation = () => {
                             <span className="font-display text-[1.35rem] leading-none tracking-tight text-ivory">
                                 Om 
                             </span>
-                            <span className="hidden sm:inline-block font-display italic text-[1.1rem] leading-none tracking-tight text-ivory-muted">
+                            <span className="hidden sm:inline-block font-display italic text-[1.35rem] leading-none tracking-tight text-ivory-muted">
                                 Srivastava
                             </span>
-                            <span className="ml-1 h-1.5 w-1.5 rounded-full bg-emerald-400/80 status-dot" />
                         </a>
 
                         <ul className="hidden md:flex items-center gap-9">
@@ -95,8 +94,7 @@ const Navigation = () => {
                                 data-testid={TID.nav.cta}
                                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-[0.82rem] text-ivory hover:bg-white/10 hover:border-white/25 transition-all duration-300"
                             >
-                                <span className="h-1.5 w-1.5 rounded-full bg-ivory" />
-                                Available
+                                Let&apos;s work together
                             </a>
                         </div>
 

@@ -6,7 +6,7 @@ import { TID } from "../../lib/testIds";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const Field = ({ id, label, type = "text", value, onChange, multiline, testId }) => {
+const Field = ({ id, label, type = "text", value, onChange, multiline, testId, required }) => {
     return (
         <label className="block group">
             <span className="eyebrow block mb-3 text-ivory-muted group-focus-within:text-ivory transition-colors">
@@ -16,6 +16,7 @@ const Field = ({ id, label, type = "text", value, onChange, multiline, testId })
                 <textarea
                     id={id}
                     data-testid={testId}
+                    required={required}
                     rows={4}
                     value={value}
                     onChange={onChange}
@@ -26,6 +27,7 @@ const Field = ({ id, label, type = "text", value, onChange, multiline, testId })
                 <input
                     id={id}
                     data-testid={testId}
+                    required={required}
                     type={type}
                     value={value}
                     onChange={onChange}
@@ -41,14 +43,31 @@ const Field = ({ id, label, type = "text", value, onChange, multiline, testId })
 
 const Contact = () => {
     const [form, setForm] = useState({ name: "", email: "", message: "" });
-    const [sent, setSent] = useState(false);
+    const [status, setStatus] = useState("idle");
 
-    const onSubmit = (e) => {
+    const onSubmit = async (e) => {
         e.preventDefault();
-        // intentional placeholder — no backend wiring in the design phase
-        setSent(true);
-        setTimeout(() => setSent(false), 3200);
-        setForm({ name: "", email: "", message: "" });
+        setStatus("sending");
+
+        try {
+            const response = await fetch(
+                `${process.env.REACT_APP_API_URL || "http://localhost:8000"}/api/contact`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(form),
+                },
+            );
+
+            if (!response.ok) {
+                throw new Error("Contact request failed");
+            }
+
+            setStatus("sent");
+            setForm({ name: "", email: "", message: "" });
+        } catch {
+            setStatus("error");
+        }
     };
 
     return (
@@ -81,6 +100,7 @@ const Contact = () => {
                     <div className="lg:col-span-7">
                         <Reveal>
                             <h2
+                                data-gsap-heading
                                 className="font-display text-ivory leading-[1.02]"
                                 style={{
                                     fontSize: "clamp(2.4rem, 6vw, 5.5rem)",
@@ -88,7 +108,7 @@ const Contact = () => {
                                 }}
                             >
                                 Let&apos;s make something{" "}
-                                <span className="italic text-ivory-dim">
+                                <span data-gsap-accent className="inline-block italic text-[#c4b5fd]">
                                     worth remembering.
                                 </span>
                             </h2>
@@ -100,12 +120,12 @@ const Contact = () => {
                         </Reveal>
                         <Reveal delay={0.16}>
                             <a
-                                href="mailto:omsrivastva042@gmail.com"
+                                href="mailto:omsrivastava042@gmail.com"
                                 data-testid={TID.contact.emailLink}
                                 className="group mt-8 inline-flex items-center gap-3 font-display text-[1.8rem] md:text-[2.2rem] text-ivory tracking-tight"
                             >
                                 <span className="link-underline">
-                                    omsrivastva042@gmail.com
+                                    omsrivastava042@gmail.com
                                 </span>
                                 <ArrowUpRight className="h-6 w-6 text-ivory-dim transition-all duration-500 group-hover:text-ivory group-hover:translate-x-1 group-hover:-translate-y-1" />
                             </a>
@@ -122,6 +142,7 @@ const Contact = () => {
                                 <Field
                                     id="cf-name"
                                     label="Name"
+                                    required
                                     testId={TID.contact.nameInput}
                                     value={form.name}
                                     onChange={(e) =>
@@ -135,6 +156,7 @@ const Contact = () => {
                                     id="cf-email"
                                     label="Email"
                                     type="email"
+                                    required
                                     testId={TID.contact.emailInput}
                                     value={form.email}
                                     onChange={(e) =>
@@ -148,6 +170,7 @@ const Contact = () => {
                                     id="cf-message"
                                     label="Project"
                                     multiline
+                                    required
                                     testId={TID.contact.messageInput}
                                     value={form.message}
                                     onChange={(e) =>
@@ -160,16 +183,19 @@ const Contact = () => {
 
                                 <motion.button
                                     type="submit"
+                                    disabled={status === "sending"}
                                     data-testid={TID.contact.submit}
                                     whileTap={{ scale: 0.98 }}
                                     transition={{ duration: 0.2, ease: EASE }}
                                     className="group relative inline-flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-6 py-4 text-[0.9rem] font-medium text-obsidian hover:bg-white transition-colors duration-300"
                                 >
-                                    {sent ? (
+                                    {status === "sent" ? (
                                         <>
                                             <Check className="h-4 w-4" />
-                                            Received — thank you.
+                                            Message sent — thank you.
                                         </>
+                                    ) : status === "sending" ? (
+                                        "Sending..."
                                     ) : (
                                         <>
                                             Send message
@@ -177,6 +203,11 @@ const Contact = () => {
                                         </>
                                     )}
                                 </motion.button>
+                                {status === "error" && (
+                                    <p className="text-sm text-red-300" role="alert">
+                                        Something went wrong. Please email me directly instead.
+                                    </p>
+                                )}
                             </form>
                         </Reveal>
                     </div>

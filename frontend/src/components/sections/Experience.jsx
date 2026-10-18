@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "../Reveal";
 import { EXPERIENCE } from "../../lib/data";
 import { TID } from "../../lib/testIds";
@@ -23,14 +24,15 @@ const Experience = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-16 md:mb-20">
                     <Reveal className="lg:col-span-7">
                         <h2
+                            data-gsap-heading
                             className="font-display text-ivory leading-[1.04]"
                             style={{
                                 fontSize: "clamp(2rem, 4.6vw, 4rem)",
                                 letterSpacing: "-0.025em",
                             }}
                         >
-                            Eight years, four chapters,{" "}
-                            <span className="italic text-ivory-dim">
+                            Two years,{" "}
+                            <span data-gsap-accent className="inline-block italic text-orange-400">
                                 one consistent throughline.
                             </span>
                         </h2>
@@ -49,8 +51,18 @@ const Experience = () => {
                                         {e.period}
                                     </div>
                                     <div className="col-span-12 md:col-span-5">
-                                        <h3 className="font-display text-ivory text-[1.6rem] md:text-[2rem] leading-[1.1] tracking-tight">
-                                            {e.role}
+                                        <h3 className="font-display text-[1.6rem] md:text-[2rem] leading-[1.1] tracking-tight">
+                                            <a
+                                                href={e.certificateUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                data-testid={TID.experience.link(i)}
+                                                aria-label={`Open certificate for ${e.role}`}
+                                                className="group/link inline-flex items-center gap-2 text-blue-400 transition-colors hover:text-blue-300"
+                                            >
+                                                {e.role}
+                                                <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover/link:rotate-[-30deg]" />
+                                            </a>
                                         </h3>
                                         <p className="mt-1 text-ivory-dim text-[0.95rem]">
                                             {e.company}

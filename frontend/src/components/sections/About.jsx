@@ -26,6 +26,7 @@ const About = () => {
                         <Reveal delay={0.05}>
                             <h2
                                 data-testid={TID.about.quote}
+                                data-gsap-heading
                                 className="font-display text-ivory leading-[1.04]"
                                 style={{
                                     fontSize: "clamp(2rem, 4.6vw, 4.25rem)",
@@ -33,11 +34,11 @@ const About = () => {
                                 }}
                             >
                                 Engineering digital products where{" "}
-                                <span className="italic text-ivory-dim">
+                                <span data-gsap-accent className="inline-block bg-gradient-to-b from-green-300 via-green-400 to-blue-500 bg-clip-text italic text-transparent">
                                     clean code
                                 </span>
                                 ,{" "}
-                                <span className="italic text-ivory-dim">
+                                <span data-gsap-accent className="inline-block bg-gradient-to-b from-red-800 via-red-600 to-blue-600 bg-clip-text italic text-transparent">
                                 {"  "}performance
                                 </span>
                                 {" "}
