@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
-        "paths": {
+    "ignoreDeprecations": "6.0",
+    "paths": {
       "@/*": ["src/*"]
     }
   },
