@@ -8,11 +8,12 @@ import { TID } from "../../lib/testIds";
 const EASE = [0.16, 1, 0.3, 1];
 
 const ProjectCard = ({ p, i }) => {
-    const isWide = p.ratio === "16/10";
     return (
         <Reveal delay={0.04 * i}>
             <a
-                href="#contact"
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
                 data-testid={TID.projects.cardLink(i)}
                 className="group block"
             >
@@ -44,7 +45,7 @@ const ProjectCard = ({ p, i }) => {
                     {/* bottom content */}
                     <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
                         <div>
-                            <h3 className="font-display text-white text-[1.6rem] md:text-[2rem] leading-tight tracking-tight">
+                            <h3 data-gsap-heading className="font-display text-white text-[1.6rem] md:text-[2rem] leading-tight tracking-tight">
                                 {p.title}
                             </h3>
                             <p className="mt-1.5 max-w-md text-[0.92rem] text-white/70 leading-relaxed">
@@ -79,6 +80,7 @@ const Projects = () => {
                                 <span className="eyebrow">Selected Work</span>
                             </div>
                             <h2
+                                data-gsap-heading
                                 className="font-display text-ivory leading-[1.02]"
                                 style={{
                                     fontSize: "clamp(2.4rem, 5.4vw, 4.5rem)",
@@ -86,7 +88,7 @@ const Projects = () => {
                                 }}
                             >
                                 A few projects, made{" "}
-                                <span className="italic text-ivory-dim">
+                                <span data-gsap-accent className="inline-block italic text-green-400">
                                     slowly.
                                 </span>
                             </h2>

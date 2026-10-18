@@ -26,6 +26,7 @@ const Skills = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-20">
                     <Reveal delay={0.05} className="lg:col-span-7">
                         <h3
+                            data-gsap-heading
                             className="font-display text-ivory leading-[1.05]"
                             style={{
                                 fontSize: "clamp(1.8rem, 3.6vw, 3rem)",
@@ -34,7 +35,7 @@ const Skills = () => {
                         >
                             A vertical slice of craft — design, engineering,
                             and the unhurried space{" "}
-                            <span className="italic text-ivory-dim">
+                            <span data-gsap-accent className="inline-block italic text-teal-400">
                                 in between.
                             </span>
                         </h3>

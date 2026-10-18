@@ -1,5 +1,4 @@
 import React from "react";
-import { ArrowUp } from "lucide-react";
 import { Reveal } from "../Reveal";
 import { SOCIAL } from "../../lib/data";
 import { TID } from "../../lib/testIds";
@@ -71,26 +70,13 @@ const Footer = () => {
             </a>
           </div>
 
-          <div className="md:col-span-2 flex md:justify-end">
-            <a
-              href="#top"
-              data-testid={TID.footer.backToTop}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[0.82rem] text-ivory hover:bg-white/[0.06] hover:border-white/30 transition-all duration-300"
-            >
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-              Back to top
-            </a>
-          </div>
         </div>
 
         <div className="mt-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <span className="font-mono text-[0.72rem] text-ivory-muted tracking-wider">
             © {year} · OM SRIVASTAVA — ALL RIGHTS QUIETLY RESERVED
           </span>
-          <span className="font-mono text-[0.72rem] text-ivory-muted tracking-wider flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80 status-dot" />
-            Available · Q2
-          </span>
+          
         </div>
       </div>
     </footer>
