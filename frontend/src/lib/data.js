@@ -247,6 +247,6 @@ export const SOCIAL = [
   {
     k: "resume",
     label: "Resume",
-    href: "https://drive.google.com/file/d/1Dtp59cgSYlyhVBHzGIuIGvDtk7gWCNOl/view?usp=sharing",
+    href: "https://drive.google.com/file/d/1QFm1gFHmJtcYHhm6eCavRzUpuCVGqZhr/view?usp=sharing",
   },
 ];
