@@ -1,0 +1,24 @@
+# Render Blueprint for the portfolio backend.
+# Dashboard: New > Blueprint > connect this GitHub repo.
+services:
+  - type: web
+    name: chintucodes-portfolio-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.2"
+      # Set these in the Render dashboard (sync: false keeps them out of git).
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_RECEIVER
+        sync: false
+      # Optional: change after verifying your own domain in Resend.
+      - key: RESEND_FROM
+        value: "Portfolio Contact <onboarding@resend.dev>"
+      - key: CORS_ORIGINS
+        value: "http://localhost:3000,https://chintucodes.tech,https://www.chintucodes.tech"

@@ -3,10 +3,9 @@ from fastapi import HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
-from email.message import EmailMessage
+import httpx
 import os
 import logging
-import smtplib
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List
@@ -17,7 +16,7 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection (optional — the contact form only needs SMTP)
+# MongoDB connection (optional — the contact form only needs Resend)
 mongo_url = os.environ.get('MONGO_URL', '').strip()
 client = AsyncIOMotorClient(mongo_url) if mongo_url else None
 db = client[os.environ['DB_NAME']] if client and os.environ.get('DB_NAME') else None
@@ -90,45 +89,47 @@ async def get_status_checks():
     
     return status_checks
 
+RESEND_API_URL = "https://api.resend.com/emails"
+
+
 @api_router.post("/contact")
 async def send_contact_message(input: ContactMessage):
-    required_settings = (
-        "SMTP_HOST",
-        "SMTP_PORT",
-        "SMTP_USERNAME",
-        "SMTP_PASSWORD",
-        "CONTACT_RECEIVER",
-    )
+    required_settings = ("RESEND_API_KEY", "CONTACT_RECEIVER")
     missing_settings = [name for name in required_settings if not os.getenv(name)]
     if missing_settings:
         logger.error("Contact email is not configured; missing %s", ", ".join(missing_settings))
         raise HTTPException(status_code=503, detail="Contact email is not configured")
 
-    email = EmailMessage()
-    email["Subject"] = f"Portfolio contact from {input.name}"
-    email["From"] = os.environ["SMTP_USERNAME"]
-    email["To"] = os.environ["CONTACT_RECEIVER"]
-    email["Reply-To"] = input.email
-    email.set_content(
-        f"Name: {input.name}\n"
-        f"Email: {input.email}\n\n"
-        f"Project:\n{input.message}"
-    )
+    sender = os.getenv("RESEND_FROM") or "Portfolio Contact <onboarding@resend.dev>"
+    payload = {
+        "from": sender,
+        "to": [os.environ["CONTACT_RECEIVER"]],
+        "reply_to": input.email,
+        "subject": f"Portfolio contact from {input.name}",
+        "text": (
+            f"Name: {input.name}\n"
+            f"Email: {input.email}\n\n"
+            f"Project:\n{input.message}"
+        ),
+    }
 
     try:
-        smtp_port = int(os.environ["SMTP_PORT"])
-        if smtp_port == 465:
-            with smtplib.SMTP_SSL(os.environ["SMTP_HOST"], smtp_port, timeout=15) as smtp:
-                smtp.login(os.environ["SMTP_USERNAME"], os.environ["SMTP_PASSWORD"])
-                smtp.send_message(email)
-        else:
-            with smtplib.SMTP(os.environ["SMTP_HOST"], smtp_port, timeout=15) as smtp:
-                smtp.starttls()
-                smtp.login(os.environ["SMTP_USERNAME"], os.environ["SMTP_PASSWORD"])
-                smtp.send_message(email)
-    except (OSError, smtplib.SMTPException, ValueError):
-        logger.exception("Failed to send contact email")
+        async with httpx.AsyncClient(timeout=15) as http:
+            response = await http.post(
+                RESEND_API_URL,
+                headers={
+                    "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+            )
+    except httpx.HTTPError:
+        logger.exception("Failed to reach Resend API")
         raise HTTPException(status_code=502, detail="Unable to send contact message") from None
+
+    if response.status_code >= 400:
+        logger.error("Resend API error %s: %s", response.status_code, response.text[:500])
+        raise HTTPException(status_code=502, detail="Unable to send contact message")
 
     return {"message": "Contact message sent"}
 
