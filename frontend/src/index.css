@@ -285,4 +285,87 @@
     .clip-x {
         overflow-x: clip;
     }
+
+    /* Footer mark — AKA ChintuCodes. */
+    .footer-mark {
+        overflow-x: clip;
+        padding-bottom: 0.1em;
+    }
+
+    .footer-mark__aka {
+        font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+        letter-spacing: 0.22em;
+        line-height: 1;
+    }
+
+    .footer-mark__letter {
+        background-image: linear-gradient(
+            100deg,
+            #f7f3e8 0%,
+            #f7f3e8 36%,
+            #f3d9a4 50%,
+            #f7f3e8 64%,
+            #f7f3e8 100%
+        );
+        background-size: 450% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        animation: footer-letter-sheen 7s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes footer-letter-sheen {
+        0%,
+        55% {
+            background-position: 100% 0;
+        }
+        100% {
+            background-position: 0% 0;
+        }
+    }
+
+    .footer-mark__dot {
+        position: relative;
+    }
+
+    .footer-mark__dot::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0.14em;
+        width: 0.16em;
+        height: 0.16em;
+        margin-left: -0.08em;
+        border-radius: 999px;
+        border: 1px solid hsl(48 20% 80% / 0.5);
+        animation: footer-dot-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        pointer-events: none;
+    }
+
+    @keyframes footer-dot-ping {
+        0% {
+            transform: scale(1);
+            opacity: 0.7;
+        }
+        70%,
+        100% {
+            transform: scale(5.5);
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .footer-mark__letter {
+            animation: none;
+            background: none;
+            color: hsl(48 20% 96%);
+            -webkit-text-fill-color: hsl(48 20% 96%);
+        }
+        .footer-mark__dot::after {
+            animation: none;
+            opacity: 0;
+        }
+    }
 }

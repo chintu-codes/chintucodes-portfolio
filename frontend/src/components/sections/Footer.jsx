@@ -1,5 +1,5 @@
 import React from "react";
-import { Reveal } from "../Reveal";
+import FooterMark from "../FooterMark";
 import { SOCIAL } from "../../lib/data";
 import { TID } from "../../lib/testIds";
 
@@ -13,25 +13,7 @@ const Footer = () => {
     >
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         {/* monumental footer mark */}
-        <Reveal>
-          <h2
-            className="font-display text-ivory leading-none tracking-tightest-2 select-none"
-            style={{
-              fontSize: "clamp(4rem, 18vw, 16rem)",
-              letterSpacing: "-0.06em",
-            }}
-          >
-            <p className="mx-auto max-w-7xl px-6 md:px-12"
-              style={{
-                fontSize: "clamp(3rem, 5vw, 16rem)",
-                letterSpacing: "-0.06em",
-              }}
-            >
-              AKA{" "}
-            </p>
-            ChintuCodes<span className="italic text-ivory-dim">.</span>
-          </h2>
-        </Reveal>
+        <FooterMark />
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10 border-t border-white/10 pt-10">
           <div className="md:col-span-5 max-w-sm">
