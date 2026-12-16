@@ -47,17 +47,22 @@ const Contact = () => {
 
     const onSubmit = async (e) => {
         e.preventDefault();
+        if (status === "sending") return;
         setStatus("sending");
 
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        const apiBase = (
+            process.env.REACT_APP_API_URL || "http://localhost:8000"
+        ).replace(/\/+$/, "");
+
         try {
-            const response = await fetch(
-                `${process.env.REACT_APP_API_URL || "http://localhost:8000"}/api/contact`,
-                {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(form),
-                },
-            );
+            const response = await fetch(`${apiBase}/api/contact`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+                signal: controller.signal,
+            });
 
             if (!response.ok) {
                 throw new Error("Contact request failed");
@@ -67,6 +72,8 @@ const Contact = () => {
             setForm({ name: "", email: "", message: "" });
         } catch {
             setStatus("error");
+        } finally {
+            clearTimeout(timer);
         }
     };
 

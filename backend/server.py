@@ -17,10 +17,10 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# MongoDB connection (optional — the contact form only needs SMTP)
+mongo_url = os.environ.get('MONGO_URL', '').strip()
+client = AsyncIOMotorClient(mongo_url) if mongo_url else None
+db = client[os.environ['DB_NAME']] if client and os.environ.get('DB_NAME') else None
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -28,13 +28,16 @@ app = FastAPI()
 
 @app.get("/health")
 async def health_check():
-    try:
-        await client.admin.command("ping")
-    except Exception:
-        logging.getLogger(__name__).exception("Health check failed")
-        raise HTTPException(status_code=503, detail="Database unavailable") from None
+    database = "not configured"
+    if client is not None:
+        try:
+            await client.admin.command("ping")
+            database = "ok"
+        except Exception:
+            logging.getLogger(__name__).warning("Database ping failed", exc_info=True)
+            database = "unavailable"
 
-    return {"status": "ok"}
+    return {"status": "ok", "database": database}
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -52,9 +55,9 @@ class StatusCheckCreate(BaseModel):
     client_name: str
 
 class ContactMessage(BaseModel):
-    name: str
+    name: str = Field(min_length=1, max_length=200)
     email: EmailStr
-    message: str
+    message: str = Field(min_length=1, max_length=5000)
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -155,4 +158,5 @@ logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    if client is not None:
+        client.close()
