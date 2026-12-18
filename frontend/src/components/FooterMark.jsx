@@ -6,21 +6,51 @@ gsap.registerPlugin(ScrollTrigger);
 
 const WORD = "ChintuCodes";
 
-const goToTop = () => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-};
-
 /* -------------------------------------------------------------------------- */
 /*  FooterMark                                                                 */
 /*  "AKA ChintuCodes." sign-off:                                               */
+/*   - word is fitted to the full footer width                                 */
 /*   - hollow outline letters that fill with warm gold ink as you scroll       */
 /*   - travelling gold sheen across each filled letter (CSS)                   */
 /*   - cursor-follow spotlight + nearby letters lift, scale and tilt           */
-/*   - rotating "back to top" ring badge, spark icon and gradient rule         */
 /* -------------------------------------------------------------------------- */
 const FooterMark = () => {
   const rootRef = useRef(null);
+
+  // Fit the word to the full width of the footer mark.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+
+    const word = root.querySelector("[data-footer-word]");
+    if (!word) return undefined;
+
+    let frame = 0;
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        word.style.fontSize = "100px";
+        const natural = word.scrollWidth;
+        const width = root.clientWidth;
+        if (!natural || !width) return;
+        word.style.fontSize = `${(width / natural) * 100}px`;
+      });
+    };
+
+    fit();
+
+    const observer = new ResizeObserver(fit);
+    observer.observe(root);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fit).catch(() => {});
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -34,7 +64,6 @@ const FooterMark = () => {
       const fills = gsap.utils.toArray("[data-footer-fill]", root);
       const aka = root.querySelector("[data-footer-aka]");
       const line = root.querySelector("[data-footer-line]");
-      const badge = root.querySelector("[data-footer-badge]");
       const word = root.querySelector("[data-footer-word]");
       const glow = root.querySelector("[data-footer-glow]");
 
@@ -69,15 +98,6 @@ const FooterMark = () => {
             ease: "power2.out",
           },
           0.05,
-        );
-      }
-
-      if (badge) {
-        tl.fromTo(
-          badge,
-          { opacity: 0, scale: 0.55, rotate: -90 },
-          { opacity: 1, scale: 1, rotate: 0, duration: 0.6, ease: "back.out(1.8)" },
-          0.1,
         );
       }
 
@@ -186,16 +206,6 @@ const FooterMark = () => {
 
       <div className="footer-mark__head">
         <div className="footer-mark__aka-row">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="footer-mark__spark"
-          >
-            <path
-              fill="currentColor"
-              d="M12 1c.8 6.6 4.4 10.2 11 11-6.6.8-10.2 4.4-11 11-.8-6.6-4.4-10.2-11-11 6.6-.8 10.2-4.4 11-11z"
-            />
-          </svg>
           <p data-footer-aka className="footer-mark__aka">
             AKA
           </p>
@@ -205,45 +215,6 @@ const FooterMark = () => {
             className="footer-mark__line"
           />
         </div>
-
-        <button
-          type="button"
-          data-footer-badge
-          onClick={goToTop}
-          aria-label="Back to top"
-          className="footer-mark__top"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 100 100"
-            className="footer-mark__ring"
-          >
-            <defs>
-              <path
-                id="footer-ring-path"
-                d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"
-              />
-            </defs>
-            <text>
-              <textPath href="#footer-ring-path" startOffset="0">
-                BACK TO TOP &#8226; BACK TO TOP &#8226; BACK TO TOP &#8226;
-              </textPath>
-            </text>
-          </svg>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="footer-mark__arrow"
-          >
-            <path d="M12 19V5" />
-            <path d="M5 12l7-7 7 7" />
-          </svg>
-        </button>
       </div>
 
       <div
