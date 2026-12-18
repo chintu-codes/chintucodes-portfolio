@@ -12,7 +12,7 @@ const WORD = "ChintuCodes";
 /*   - word is fitted to the full footer width                                 */
 /*   - hollow outline letters that fill with warm gold ink as you scroll       */
 /*   - travelling gold sheen across each filled letter (CSS)                   */
-/*   - cursor-follow spotlight + nearby letters lift, scale and tilt           */
+/*   - nearby letters lift, scale and tilt on hover                            */
 /* -------------------------------------------------------------------------- */
 const FooterMark = () => {
   const rootRef = useRef(null);
@@ -65,7 +65,6 @@ const FooterMark = () => {
       const aka = root.querySelector("[data-footer-aka]");
       const line = root.querySelector("[data-footer-line]");
       const word = root.querySelector("[data-footer-word]");
-      const glow = root.querySelector("[data-footer-glow]");
 
       // Entrance — tied to scroll position so the user drives the reveal.
       const tl = gsap.timeline({
@@ -156,11 +155,6 @@ const FooterMark = () => {
         }));
 
         const onMove = (e) => {
-          if (glow) {
-            const rootRect = root.getBoundingClientRect();
-            root.style.setProperty("--mx", `${e.clientX - rootRect.left}px`);
-            root.style.setProperty("--my", `${e.clientY - rootRect.top}px`);
-          }
           movers.forEach(({ el, i, y, scale, rotate }) => {
             const r = el.getBoundingClientRect();
             const cx = r.left + r.width / 2;
@@ -202,8 +196,6 @@ const FooterMark = () => {
       aria-label="AKA ChintuCodes."
       className="footer-mark relative w-full select-none"
     >
-      <div data-footer-glow aria-hidden="true" className="footer-mark__glow" />
-
       <div className="footer-mark__head">
         <div className="footer-mark__aka-row">
           <p data-footer-aka className="footer-mark__aka">
