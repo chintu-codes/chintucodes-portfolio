@@ -8,6 +8,7 @@ import {
 } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { RevealText, Reveal } from "../Reveal";
+import Avatar3D from "../Avatar3D";
 import { TID } from "../../lib/testIds";
 import { SOCIAL } from "../../lib/data";
 
@@ -167,13 +168,9 @@ const PortraitFrame = () => {
                   transformStyle: "preserve-3d",
                 }}
               >
-                <img
-                  src="/assets/portrait.png"
-                  alt="Portrait"
-                  draggable={false}
-                  className="absolute inset-0 h-full w-full scale-[1.08] object-contain object-bottom select-none pointer-events-none transition-[filter] duration-700 group-hover:[filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_brightness(1.05)]"
-                  style={{ transformOrigin: "center bottom" }}
-                />
+                <div className="absolute inset-0 h-full w-full select-none pointer-events-none transition-[filter] duration-700 group-hover:[filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.55))_brightness(1.05)]">
+                  <Avatar3D mx={sx} my={sy} />
+                </div>
               </motion.div>
             </div>
             <motion.div
