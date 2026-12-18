@@ -149,7 +149,7 @@ const PortraitFrame = () => {
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div className="absolute inset-0 rounded-[36px] overflow-hidden border border-[#d8bf8a]/30 bg-white/[0.015] backdrop-blur-[2px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-700 group-hover:border-[#e6c98a]/60">
+          <div className="absolute inset-0 rounded-[36px] border border-[#d8bf8a]/30 bg-white/[0.015] backdrop-blur-[2px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-700 group-hover:border-[#e6c98a]/60">
             <div className="absolute inset-[6px] rounded-[30px] border border-[#e6c98a]/15 pointer-events-none" />
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-1/3 rounded-t-[36px]"
@@ -158,7 +158,7 @@ const PortraitFrame = () => {
                   "linear-gradient(to bottom, rgba(255,255,255,0.05), rgba(255,255,255,0))",
               }}
             />
-            <div className="absolute inset-0 flex items-end justify-center overflow-hidden rounded-[36px]">
+            <div className="absolute inset-0 flex items-end justify-center">
               <motion.div
                 className="relative h-full w-full"
                 style={{
